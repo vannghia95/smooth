@@ -214,7 +214,21 @@ mod tests {
         check(2026, 2, 17, (2026, 1, 1, false));
         check(2026, 3, 3, (2026, 1, 15, false));
         check(2027, 2, 6, (2027, 1, 1, false));
+        check(2026, 12, 28, (2026, 11, 20, false));
         assert_eq!(solar_to_lunar(Date::new(2026, 2, 17)).unwrap().can_chi(), "Bính Ngọ");
+    }
+
+    #[test]
+    fn display_labels_and_observances() {
+        let leap = solar_to_lunar(Date::new(2025, 7, 25)).unwrap();
+        assert_eq!(leap.short(), "1/6*");
+        assert!(leap.is_observance());
+        let full = solar_to_lunar(Date::new(2026, 3, 3)).unwrap();
+        assert_eq!(full.short(), "15/1");
+        assert!(full.is_observance());
+        let ordinary = solar_to_lunar(Date::new(2026, 12, 28)).unwrap();
+        assert_eq!(ordinary.short(), "20/11");
+        assert!(!ordinary.is_observance());
     }
 
     #[test]
