@@ -1,8 +1,9 @@
 name: ci
 on:
   push:
-    branches: [main]
+    branches: [main, 'feature/vietnamese-lunar-calendar']
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -42,3 +43,4 @@ jobs:
         with:
           name: smooth-x64
           path: target/release/smooth.exe
+          if-no-files-found: error
