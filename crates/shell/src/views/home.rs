@@ -5,6 +5,7 @@ use crate::ui::*;
 use smooth_compose::Align;
 use smooth_core::date::{clock, countdown, minutes};
 use smooth_core::i18n::{capital, long_date, tr, weekday_short};
+use smooth_core::lunar::{solar_to_lunar, LunarDate};
 use smooth_core::stash::StashKind;
 use smooth_core::{rect, Rect};
 
@@ -52,6 +53,9 @@ pub fn size(st: &State, ctx: Ctx) -> (f32, f32) {
     }
     if h.calendar {
         y += 34.0 + 22.0 + weeks(st) as f32 * 40.0 + 8.0 + agenda_height(st) + 8.0 + 40.0 + PAD - 4.0;
+        if h.lunar_calendar {
+            y += 24.0;
+        }
     }
     (W, y.min(ctx.h - 24.0))
 }
@@ -351,6 +355,12 @@ pub fn body(ui: &mut Ui) {
     }
 }
 
+/// Readable lunar date for the selected calendar day and the status area.
+pub(super) fn lunar_detail(l: LunarDate) -> String {
+    let leap = if l.leap { format!(" ({})", tr("Leap month")) } else { String::new() };
+    format!("{}: {}/{}/{} · {}{leap}", tr("Lunar date"), l.day, l.month, l.year, l.can_chi())
+}
+
 fn calendar(ui: &mut Ui, mut a: Rect) {
     let (st, c) = (ui.st, ui.c);
     let monday = st.cfg.general.week_starts_monday;
@@ -391,15 +401,36 @@ fn calendar(ui: &mut Ui, mut a: Rect) {
             } else {
                 c.text
             };
-            ui.center(&d.d.to_string(), rect(q.x, q.y - 1.0, q.w, q.h - 4.0), 13.5, 600, col);
-            for k in 0..st.agenda(d).len().min(3) {
-                let n = st.agenda(d).len().min(3) as f32;
-                ui.p.circle(q.cx() + (k as f32 - (n - 1.0) / 2.0) * 5.0, q.bottom() - 6.5, 1.7, if on { c.on_accent } else { c.accent });
+            let lunar = if st.cfg.home.lunar_calendar { solar_to_lunar(d) } else { None };
+            let mut label = long_date(d);
+            if let Some(l) = lunar {
+                ui.center(&d.d.to_string(), rect(q.x, q.y + 1.0, q.w, 16.0), 13.0, 600, col);
+                let lunar_col = if on {
+                    c.on_accent
+                } else if st.month && d.m != st.day.m {
+                    c.faint
+                } else if l.is_observance() {
+                    c.accent
+                } else {
+                    c.dim
+                };
+                ui.center(&l.short(), rect(q.x, q.y + 17.0, q.w, 12.0), 10.0, if l.is_observance() { 600 } else { 400 }, lunar_col);
+                label.push_str(&format!(", {}", lunar_detail(l)));
+            } else {
+                ui.center(&d.d.to_string(), rect(q.x, q.y - 1.0, q.w, q.h - 4.0), 13.5, 600, col);
             }
-            ui.spot(q, &long_date(d), 12.0, Act::Day(d)).role = Role::Radio(on);
+            let count = st.agenda(d).len().min(3);
+            for k in 0..count {
+                ui.p.circle(q.cx() + (k as f32 - (count as f32 - 1.0) / 2.0) * 5.0, q.bottom() - if lunar.is_some() { 3.5 } else { 6.5 }, 1.7, if on { c.on_accent } else { c.accent });
+            }
+            ui.spot(q, &label, 12.0, Act::Day(d)).role = Role::Radio(on);
         }
     }
     a.cut_top(8.0);
+    if st.cfg.home.lunar_calendar {
+        let detail = solar_to_lunar(st.day).map_or_else(|| format!("{}: —", tr("Lunar date")), lunar_detail);
+        ui.text(&detail, a.cut_top(24.0).inset(4.0, 0.0), 12.0, 500, c.dim);
+    }
     let list = st.agenda(st.day);
     if list.is_empty() {
         ui.text(tr("Nothing planned"), a.cut_top(40.0).inset(4.0, 0.0), 13.0, 400, c.dim);

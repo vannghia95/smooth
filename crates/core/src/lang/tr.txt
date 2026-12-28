@@ -554,3 +554,7 @@ km/h = km/h
 10 s = 10 sn
 20 s = 20 sn
 Auto = Otomatik
+Vietnamese lunar calendar = Vietnam ay takvimi
+Lunar = Ay
+Lunar date = Ay takvimi tarihi
+Leap month = Artık ay

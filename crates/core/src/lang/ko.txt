@@ -553,3 +553,7 @@ km/h = km/h
 10 s = 10초
 20 s = 20초
 Auto = 자동
+Vietnamese lunar calendar = 베트남 음력
+Lunar = 음력
+Lunar date = 음력 날짜
+Leap month = 윤달

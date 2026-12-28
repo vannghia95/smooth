@@ -554,3 +554,7 @@ km/h = km/h
 10 s = 10 s
 20 s = 20 s
 Auto = Auto
+Vietnamese lunar calendar = Calendario lunar vietnamita
+Lunar = Lunar
+Lunar date = Fecha lunar
+Leap month = Mes intercalar

@@ -551,3 +551,7 @@ km/h = км/ч
 10 s = 10 с
 20 s = 20 с
 Auto = Авто
+Vietnamese lunar calendar = Вьетнамский лунный календарь
+Lunar = Лун.
+Lunar date = Лунная дата
+Leap month = Вставной месяц
