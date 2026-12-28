@@ -236,6 +236,8 @@ pub struct Home {
     pub todo: bool,
     pub notifications: bool,
     pub calendar: bool,
+    /// Vietnamese lunar dates in the calendar and status island.
+    pub lunar_calendar: bool,
     pub focus_minutes: i64,
 }
 
@@ -361,7 +363,7 @@ impl Default for Bar {
 }
 impl Default for Home {
     fn default() -> Self {
-        Self { media: true, timer: true, stash: true, todo: true, notifications: true, calendar: true, focus_minutes: 25 }
+        Self { media: true, timer: true, stash: true, todo: true, notifications: true, calendar: true, lunar_calendar: true, focus_minutes: 25 }
     }
 }
 impl Default for WeatherCfg {
@@ -519,6 +521,13 @@ mod tests {
         c.bar.toggle_tray_pin("app:chat:1");
         assert_eq!(c.bar.order.last(), Some(&Island::Tray));
         assert_eq!(c.bar.order.iter().filter(|i| **i == Island::Tray).count(), 1);
+    }
+    #[test]
+    fn vietnamese_lunar_calendar_preference() {
+        assert!(Config::parse("[home]\ncalendar = true").home.lunar_calendar);
+        let c = Config::parse("[home]\nlunar_calendar = false");
+        assert!(!c.home.lunar_calendar);
+        assert_eq!(Config::parse(&toml::to_string_pretty(&c).unwrap()), c);
     }
     #[test]
     fn languages_round_trip() {

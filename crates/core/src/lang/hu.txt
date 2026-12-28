@@ -552,3 +552,7 @@ km/h = km/h
 10 s = 10 mp
 20 s = 20 mp
 Auto = Auto
+Vietnamese lunar calendar = Vietnámi holdnaptár
+Lunar = Hold
+Lunar date = Holdnaptári dátum
+Leap month = Szökőhónap

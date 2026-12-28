@@ -555,3 +555,7 @@ km/h = km/h
 10 s = 10 giây
 20 s = 20 giây
 Auto = Tự động
+Vietnamese lunar calendar = Âm lịch Việt Nam
+Lunar = ÂL
+Lunar date = Ngày âm lịch
+Leap month = Tháng nhuận

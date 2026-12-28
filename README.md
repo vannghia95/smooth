@@ -36,6 +36,7 @@ notification, a volume change, a microphone or camera in use, a login code to co
 - player with seeking, timer and focus mode;
 - stash: the last things you copied, and files you dropped on the pill, ready to be dragged out again into any program;
 - to-do list, notifications, calendar. “Dentist at 3 pm tomorrow” is enough to add an event.
+  The Vietnamese lunar calendar (Settings → Home) shows lunar dates on the status bar and in the weekly/monthly calendar, highlights the 1st and 15th, and marks leap months with an asterisk. It works offline using UTC+7 astronomical rules (1900–2100; an approximation, not an official almanac).
 
 **What you copied** opens with <kbd>Win</kbd>+<kbd>V</kbd>: texts, links, colours, files, and pictures you can actually see.
 Type to search, arrows to choose, and <kbd>Enter</kbd> puts it right where you were typing. What you use often can be kept for good.
